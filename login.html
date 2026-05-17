@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - AlumniMatrix</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+        <h1>AlumniMatrix</h1>
+        <p>Sign in to manage your alumni network</p>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password" minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-auth" id="loginBtn">
+          <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Sign In
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account? <a href="signup.html">Create one</a>
+      </p>
+    </div>
+  </div>
+
+  <div id="notification-container" class="notification-container" role="region" aria-live="polite"></div>
+
+  <script src="auth-client.js"></script>
+  <script>
+    if (redirectIfAuthed()) throw new Error("redirect");
+
+    const API_BASE = getApiBase();
+    const form = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+
+    function showNotification(message, type = "info") {
+      const container = document.getElementById("notification-container");
+      const n = document.createElement("div");
+      n.className = `message ${type}`;
+      n.setAttribute("role", "alert");
+      n.textContent = message;
+      container.appendChild(n);
+      setTimeout(() => n.remove(), 5000);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        showNotification("Please enter email and password.", "error");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Signing in...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          setSession(data.token, data.user);
+          window.location.href = "index.html";
+        } else {
+          showNotification(data.error || "Login failed.", "error");
+        }
+      } catch {
+        showNotification("Cannot reach server. Run npm start and open http://localhost:3001", "error");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt" aria-hidden="true"></i> Sign In';
+      }
+    });
+  </script>
+</body>
+</html>

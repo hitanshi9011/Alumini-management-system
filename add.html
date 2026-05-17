@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Add new alumni to the AlumniMatrix system" />
+  <title>Add Alumni - AlumniMatrix</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- Skip to main content link -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html">Dashboard</a>
+    <a href="add.html" aria-current="page">Add Alumni</a>
+    <a href="index.html#list">View Alumni</a>
+  </nav>
+</header>
+
+<main id="main-content" role="main">
+<section id="add" class="content-section" aria-labelledby="add-alumni-heading">
+    <div class="section-header">
+      <h2 id="add-alumni-heading"><i class="fas fa-user-plus" aria-hidden="true"></i> Add New Alumni</h2>
+      <p>Enter alumni information to add them to the system</p>
+    </div>
+    
+    <div class="form-container">
+      <form id="alumniForm" class="professional-form" aria-label="Add new alumni form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">
+              <i class="fas fa-user" aria-hidden="true"></i>
+              Full Name <span class="required" aria-label="required">*</span>
+            </label>
+            <input type="text" id="name" name="name" placeholder="Enter full name" required aria-required="true">
+            <span class="error-message" id="nameError"></span>
+          </div>
+          
+          <div class="form-group">
+            <label for="batch">
+              <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+              Batch Year <span class="required" aria-label="required">*</span>
+            </label>
+            <input type="number" id="batch" name="batch" placeholder="e.g., 2020" min="1990" max="2030" required aria-required="true">
+            <span class="error-message" id="batchError"></span>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              Email Address <span class="required" aria-label="required">*</span>
+            </label>
+            <input type="email" id="email" name="email" placeholder="alumni@example.com" required aria-required="true">
+            <span class="error-message" id="emailError"></span>
+          </div>
+          
+          <div class="form-group">
+            <label for="profession">
+              <i class="fas fa-briefcase" aria-hidden="true"></i>
+              Profession <span class="required" aria-label="required">*</span>
+            </label>
+            <input type="text" id="profession" name="profession" placeholder="e.g., Software Engineer" required aria-required="true">
+            <span class="error-message" id="professionError"></span>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gender">
+              <i class="fas fa-venus-mars" aria-hidden="true"></i>
+              Gender <span class="required" aria-label="required">*</span>
+            </label>
+            <select id="gender" name="gender" required aria-required="true">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+            <span class="error-message" id="genderError"></span>
+          </div>
+          
+          <div class="form-group">
+            <label for="dateOfBirth">
+              <i class="fas fa-birthday-cake" aria-hidden="true"></i>
+              Date of Birth <span class="required" aria-label="required">*</span>
+            </label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" required aria-required="true">
+            <span class="error-message" id="dateOfBirthError"></span>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dept">
+              <i class="fas fa-university" aria-hidden="true"></i>
+              Department <span class="required" aria-label="required">*</span>
+            </label>
+            <select id="dept" name="dept" required aria-required="true">
+              <option value="">Select Department</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Civil">Civil</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Business Administration">Business Administration</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="error-message" id="deptError"></span>
+          </div>
+          
+          <div class="form-group">
+            <label for="companyName">
+              <i class="fas fa-building" aria-hidden="true"></i>
+              Company Name <span class="required" aria-label="required">*</span>
+            </label>
+            <input type="text" id="companyName" name="companyName" placeholder="Current company" required aria-required="true">
+            <span class="error-message" id="companyNameError"></span>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="location">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              Location <span class="required" aria-label="required">*</span>
+            </label>
+            <input type="text" id="location" name="location" placeholder="City, Country" required aria-required="true">
+            <span class="error-message" id="locationError"></span>
+          </div>
+          
+          <div class="form-group">
+            <label for="photo">
+              <i class="fas fa-camera" aria-hidden="true"></i>
+              Profile Photo
+            </label>
+            <div class="file-upload">
+              <input type="file" id="photo" name="photo" accept="image/*" aria-label="Upload profile photo">
+              <label for="photo" class="file-upload-label">
+                <i class="fas fa-upload" aria-hidden="true"></i>
+                Choose Photo
+              </label>
+              <span class="file-name" id="fileName" aria-live="polite">No file selected</span>
+            </div>
+            <span class="error-message" id="photoError"></span>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="resetForm" aria-label="Reset form">
+            <i class="fas fa-undo" aria-hidden="true"></i>
+            <span>Reset Form</span>
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            <span>Add Alumni</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Notification container for accessible messages -->
+<div id="notification-container" class="notification-container" role="region" aria-live="polite" aria-atomic="true" aria-label="Notifications"></div>
+
+<script>
+  // Accessible notification function
+  function showNotification(message, type = 'info') {
+    const container = document.getElementById('notification-container');
+    if (!container) return;
+    
+    const notification = document.createElement('div');
+    notification.className = `message ${type}`;
+    notification.setAttribute('role', 'alert');
+    notification.textContent = message;
+    
+    container.appendChild(notification);
+    
+    // Remove after 5 seconds
+    setTimeout(() => {
+      notification.remove();
+    }, 5000);
+  }
+
+  // File upload display
+  const photoInput = document.getElementById('photo');
+  const fileName = document.getElementById('fileName');
+  
+  if (photoInput && fileName) {
+    photoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        fileName.textContent = file.name;
+      } else {
+        fileName.textContent = 'No file selected';
+      }
+    });
+  }
+
+  // Reset form button
+  const resetForm = document.getElementById('resetForm');
+  const form = document.getElementById('alumniForm');
+  
+  if (resetForm && form) {
+    resetForm.addEventListener('click', function() {
+      form.reset();
+      if (fileName) {
+        fileName.textContent = 'No file selected';
+      }
+      // Focus first input after reset
+      const firstInput = form.querySelector('input, select');
+      if (firstInput) {
+        firstInput.focus();
+      }
+    });
+  }
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

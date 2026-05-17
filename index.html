@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional Alumni Management System for managing alumni information, connections, and networking" />
+  <title>AlumniMatrix - Professional Alumni Management System</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+
+<!-- Skip to main content link for keyboard navigation -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ================= MAIN APP ================= -->
+<div id="mainApp" class="main-app">
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header" role="banner">
+    <div class="header-content">
+
+      <div class="logo-section">
+        <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+        <h1>AlumniMatrix</h1>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="#dashboard" class="nav-link active" data-section="dashboard" aria-current="page">
+          <i class="fas fa-tachometer-alt" aria-hidden="true"></i> <span>Dashboard</span>
+        </a>
+        <a href="#add" class="nav-link" data-section="add">
+          <i class="fas fa-user-plus" aria-hidden="true"></i> <span>Add Alumni</span>
+        </a>
+        <a href="#list" class="nav-link" data-section="list">
+          <i class="fas fa-users" aria-hidden="true"></i> <span>View Alumni</span>
+        </a>
+        <a href="#search" class="nav-link" data-section="search">
+          <i class="fas fa-search" aria-hidden="true"></i> <span>Search</span>
+        </a>
+        <a href="#about-us" class="nav-link" data-section="about-us">
+          <i class="fas fa-info-circle" aria-hidden="true"></i> <span>About Us</span>
+        </a>
+      </nav>
+
+      <div class="user-section">
+        <button class="user-profile" aria-expanded="false" aria-haspopup="true" aria-label="User menu">
+          <img src="https://via.placeholder.com/40" alt="Admin User profile picture" class="user-avatar" />
+          <span class="user-name">Admin User</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+
+        <div class="user-dropdown" role="menu" aria-label="User menu">
+          <a href="#" role="menuitem"><i class="fas fa-user" aria-hidden="true"></i> <span>Profile</span></a>
+          <a href="#" role="menuitem"><i class="fas fa-cog" aria-hidden="true"></i> <span>Settings</span></a>
+          <a href="#" id="logoutBtn" role="menuitem"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> <span>Logout</span></a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="main-content" class="main-content" role="main">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="dashboard" class="content-section active" aria-labelledby="dashboard-heading">
+      <div class="section-header">
+        <h2 id="dashboard-heading"><i class="fas fa-tachometer-alt" aria-hidden="true"></i> Dashboard Overview</h2>
+        <p id="dashboardWelcome">Welcome to AlumniMatrix - Your comprehensive alumni management solution</p>
+      </div>
+
+      <div class="illustration" style="position:relative;">
+        <video width="100%" autoplay muted loop aria-label="Alumni network promotional video">
+          <source src="hitanshivideo.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
+        <div style="
+          position:absolute;
+          top:30%;
+          left:50%;
+          transform:translate(-50%,-50%);
+          color:white;
+          font-size:2rem;
+          text-shadow:2px 2px 4px rgba(0,0,0,0.7);
+        " aria-hidden="true">
+          AlumNet
+        </div>
+      </div>
+
+      <div class="stats-grid" role="region" aria-label="Statistics overview">
+        <button type="button" class="stat-card" data-section="list" aria-label="View all alumni">
+          <i class="fas fa-users" aria-hidden="true"></i>
+          <div>
+            <h3 id="totalAlumni" aria-live="polite">0</h3>
+            <p id="total-alumni-label">Total Alumni</p>
+          </div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="list" aria-label="View alumni directory">
+          <i class="fas fa-calendar" aria-hidden="true"></i>
+          <div>
+            <h3 id="recentAdditions" aria-live="polite">0</h3>
+            <p id="recent-additions-label">Recent Additions</p>
+          </div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="search" data-filter="filter-company" aria-label="Search by company">
+          <i class="fas fa-building" aria-hidden="true"></i>
+          <div>
+            <h3 id="companies" aria-live="polite">0</h3>
+            <p id="companies-label">Companies</p>
+          </div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="search" data-filter="filter-location" aria-label="Search by location">
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          <div>
+            <h3 id="locations" aria-live="polite">0</h3>
+            <p id="locations-label">Locations</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== ADD ALUMNI ===== -->
+    <section id="add" class="content-section" aria-labelledby="add-alumni-heading">
+      <div class="section-header">
+        <h2 id="add-alumni-heading"><i class="fas fa-user-plus" aria-hidden="true"></i> Add New Alumni</h2>
+        <p>Enter alumni information to add them to the system</p>
+      </div>
+
+      <form id="alumniForm" class="professional-form" aria-label="Add new alumni form">
+        <div class="form-group photo-upload-group">
+          <label for="photo">Profile Photo</label>
+          <div class="photo-upload-row">
+            <div class="photo-preview-wrap">
+              <img id="photoPreview" src="" alt="" class="photo-preview hidden" />
+              <div id="photoPlaceholder" class="photo-placeholder" aria-hidden="true">
+                <i class="fas fa-user"></i>
+              </div>
+            </div>
+            <div class="photo-upload-controls">
+              <div class="file-upload">
+                <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="photo-hint" />
+                <label for="photo" class="file-upload-label">
+                  <i class="fas fa-camera" aria-hidden="true"></i>
+                  <span>Choose photo</span>
+                </label>
+              </div>
+              <p id="photo-hint" class="photo-hint">JPG, PNG or WebP · max 2 MB</p>
+              <p id="fileName" class="file-name">No file selected</p>
+              <button type="button" id="clearPhotoBtn" class="btn btn-secondary btn-sm hidden">Remove photo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Full Name <span class="required" aria-label="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Enter full name" required aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="batch">Batch Year <span class="required" aria-label="required">*</span></label>
+          <input type="number" id="batch" name="batch" placeholder="e.g., 2020" min="1990" max="2030" required aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address <span class="required" aria-label="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="alumni@example.com" required aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="profession">Profession <span class="required" aria-label="required">*</span></label>
+          <input type="text" id="profession" name="profession" placeholder="e.g., Software Engineer" required aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="dept">Department <span class="required" aria-label="required">*</span></label>
+          <input type="text" id="dept" name="dept" placeholder="Enter department" required aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="company">Company <span class="required" aria-label="required">*</span></label>
+          <input type="text" id="company" name="company" placeholder="Enter company name" required aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location <span class="required" aria-label="required">*</span></label>
+          <input type="text" id="location" name="location" placeholder="Enter location" required aria-required="true" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-plus" aria-hidden="true"></i> <span>Add Alumni</span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ===== ALUMNI LIST ===== -->
+    <section id="list" class="content-section" aria-labelledby="alumni-list-heading">
+      <div class="section-header">
+        <h2 id="alumni-list-heading"><i class="fas fa-users" aria-hidden="true"></i> Alumni Directory</h2>
+      </div>
+
+      <div class="table-container" role="region" aria-label="Alumni directory table">
+        <table class="professional-table" role="table" aria-label="Alumni directory">
+          <caption class="sr-only">Table listing all alumni with their batch year, email, profession, department, company, and location</caption>
+          <thead>
+            <tr>
+              <th scope="col">Photo</th>
+              <th scope="col">Name</th>
+              <th scope="col">Batch</th>
+              <th scope="col">Email</th>
+              <th scope="col">Profession</th>
+              <th scope="col">Department</th>
+              <th scope="col">Company</th>
+              <th scope="col">Location</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="alumniTableBody">
+            <tr>
+              <td colspan="9" class="no-data-message">Loading alumni...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== SEARCH ===== -->
+    <section id="search" class="content-section" aria-labelledby="search-heading">
+      <div class="section-header">
+        <h2 id="search-heading"><i class="fas fa-search" aria-hidden="true"></i> Search Alumni</h2>
+        <p>Find alumni by name, batch, company, department, or location</p>
+      </div>
+
+      <div class="search-container">
+        <form id="searchForm" class="search-form" role="search" aria-label="Search alumni">
+          <div class="search-row">
+            <div class="search-group search-group-wide">
+              <label for="search-input"><i class="fas fa-search" aria-hidden="true"></i> Keyword</label>
+              <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="search-input" name="search" placeholder="Name, email, profession, company..." autocomplete="off" />
+              </div>
+            </div>
+            <div class="search-group">
+              <label for="filter-batch"><i class="fas fa-calendar" aria-hidden="true"></i> Batch</label>
+              <input type="text" id="filter-batch" placeholder="e.g. 2020" />
+            </div>
+            <div class="search-group">
+              <label for="filter-dept"><i class="fas fa-building" aria-hidden="true"></i> Department</label>
+              <input type="text" id="filter-dept" placeholder="e.g. Computer Science" />
+            </div>
+            <div class="search-group">
+              <label for="filter-company"><i class="fas fa-briefcase" aria-hidden="true"></i> Company</label>
+              <input type="text" id="filter-company" placeholder="e.g. Google" />
+            </div>
+            <div class="search-group">
+              <label for="filter-location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Location</label>
+              <input type="text" id="filter-location" placeholder="e.g. Mumbai" />
+            </div>
+          </div>
+          <div class="search-actions">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-search" aria-hidden="true"></i> Search</button>
+            <button type="button" id="clearSearchBtn" class="btn btn-secondary"><i class="fas fa-times" aria-hidden="true"></i> Clear</button>
+          </div>
+        </form>
+
+        <p id="searchResult" class="search-result-summary" aria-live="polite"></p>
+
+        <div id="searchResults" class="search-results" aria-live="polite">
+          <div class="no-search">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <p>Enter a keyword or filter, then click Search</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT US ===== -->
+    <section id="about-us" class="content-section" aria-labelledby="about-us-heading">
+      <div class="section-header">
+        <h2 id="about-us-heading"><i class="fas fa-info-circle" aria-hidden="true"></i> About Us</h2>
+        <p>Connect with us</p>
+      </div>
+
+      <div role="list">
+        <p role="listitem"><i class="fab fa-instagram" aria-hidden="true"></i> <a href="https://instagram.com/alumnimatrix" target="_blank" rel="noopener noreferrer">Instagram: @alumnimatrix</a></p>
+        <p role="listitem"><i class="fab fa-linkedin" aria-hidden="true"></i> <a href="https://linkedin.com/company/alumnimatrix" target="_blank" rel="noopener noreferrer">LinkedIn: AlumniMatrix</a></p>
+        <p role="listitem"><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:support@alumnimatrix.com">Email: support@alumnimatrix.com</a></p>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ===== LOADING ===== -->
+<div id="loadingOverlay" class="loading-overlay" aria-live="polite" aria-label="Loading content" role="status">
+  <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+  <p>Loading...</p>
+</div>
+
+<!-- ===== ACCESSIBLE NOTIFICATIONS ===== -->
+<div id="notification-container" class="notification-container" role="region" aria-live="polite" aria-atomic="true" aria-label="Notifications"></div>
+
+<script src="auth-client.js"></script>
+<script src="script.js"></script>
+<script>
+  // if (!requireAuth()) throw new Error("redirect");
+// updateHeaderUser();
+
+  document.getElementById("logoutBtn")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    clearSession();
+    window.location.href = "index.html";  });
+
+  const API_BASE =
+    window.location.protocol === "file:" ||
+    (window.location.port && window.location.port !== "3001")
+      ? "http://localhost:3001"
+      : "";
+
+  function parseAlumniList(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (payload && Array.isArray(payload.data)) return payload.data;
+    return [];
+  }
+
+  let photoDataUrl = "";
+
+  function escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = text ?? "";
+    return div.innerHTML;
+  }
+
+  function getAlumniPhoto(alumni) {
+    if (alumni?.image) return alumni.image;
+    const name = encodeURIComponent((alumni?.name || "A").replace(/\s+/g, "+"));
+    return `https://ui-avatars.com/api/?name=${name}&background=2563eb&color=fff&size=128&bold=true`;
+  }
+
+  function highlightText(text, query) {
+    const safe = escapeHtml(String(text ?? ""));
+    if (!query?.trim()) return safe;
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark class=\"search-highlight\">$1</mark>");
+  }
+
+  function getAlumniId(alumni) {
+    return alumni._id || alumni.id || "";
+  }
+
+  function renderAlumniTableRow(alumni, query = "") {
+    const photo = getAlumniPhoto(alumni);
+    const name = alumni.name || "";
+    const id = getAlumniId(alumni);
+    return `
+      <td><img src="${photo}" alt="${escapeHtml(name)}" class="avatar" width="36" height="36" loading="lazy" /></td>
+      <td>${highlightText(name, query)}</td>
+      <td>${highlightText(alumni.batch, query)}</td>
+      <td><a href="mailto:${escapeHtml(alumni.email || "")}">${highlightText(alumni.email, query)}</a></td>
+      <td>${highlightText(alumni.profession, query)}</td>
+      <td>${highlightText(alumni.dept, query)}</td>
+      <td>${highlightText(alumni.company, query)}</td>
+      <td>${highlightText(alumni.location, query)}</td>
+      <td class="actions-cell">
+        <button type="button" class="btn btn-delete delete-alumni-btn" data-id="${escapeHtml(id)}" data-name="${escapeHtml(name)}" aria-label="Delete ${escapeHtml(name)}">
+          <i class="fas fa-trash-alt" aria-hidden="true"></i> Delete
+        </button>
+      </td>
+    `;
+  }
+
+  function renderAlumniCard(alumni, query = "") {
+    const photo = getAlumniPhoto(alumni);
+    const name = alumni.name || "Unknown";
+    return `
+      <article class="alumni-card">
+        <img src="${photo}" alt="${escapeHtml(name)}" class="alumni-card-photo" loading="lazy" />
+        <h3>${highlightText(name, query)}</h3>
+        <span class="batch-badge">Batch ${escapeHtml(String(alumni.batch || "—"))}</span>
+        <div class="alumni-card-details">
+          <p><i class="fas fa-briefcase" aria-hidden="true"></i> ${highlightText(alumni.profession, query)}</p>
+          <p><i class="fas fa-building" aria-hidden="true"></i> ${highlightText(alumni.dept, query)}</p>
+          <p><i class="fas fa-industry" aria-hidden="true"></i> ${highlightText(alumni.company, query)}</p>
+          <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${highlightText(alumni.location, query)}</p>
+          <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:${escapeHtml(alumni.email || "")}">${highlightText(alumni.email, query)}</a></p>
+        </div>
+        <button type="button" class="btn btn-delete delete-alumni-btn" data-id="${escapeHtml(getAlumniId(alumni))}" data-name="${escapeHtml(name)}" aria-label="Delete ${escapeHtml(name)}">
+          <i class="fas fa-trash-alt" aria-hidden="true"></i> Delete
+        </button>
+      </article>
+    `;
+  }
+
+  function renderSearchResults(alumniList, query = "") {
+    const container = document.getElementById("searchResults");
+    const summary = document.getElementById("searchResult");
+    if (!container) return;
+
+    if (!alumniList.length) {
+      if (summary) summary.textContent = "No alumni found matching your search.";
+      container.innerHTML = `
+        <div class="no-search">
+          <i class="fas fa-user-slash" aria-hidden="true"></i>
+          <p>No results. Try different keywords or filters.</p>
+        </div>`;
+      return;
+    }
+
+    if (summary) {
+      summary.textContent = `Found ${alumniList.length} alumni${query ? ` for "${query}"` : ""}`;
+    }
+    container.innerHTML = `<div class="alumni-cards-grid">${alumniList.map((a) => renderAlumniCard(a, query)).join("")}</div>`;
+  }
+
+  function resetPhotoPreview() {
+    photoDataUrl = "";
+    const preview = document.getElementById("photoPreview");
+    const placeholder = document.getElementById("photoPlaceholder");
+    const fileInput = document.getElementById("photo");
+    const fileName = document.getElementById("fileName");
+    const clearBtn = document.getElementById("clearPhotoBtn");
+    if (preview) { preview.src = ""; preview.classList.add("hidden"); preview.alt = ""; }
+    if (placeholder) placeholder.classList.remove("hidden");
+    if (fileInput) fileInput.value = "";
+    if (fileName) fileName.textContent = "No file selected";
+    if (clearBtn) clearBtn.classList.add("hidden");
+  }
+
+  function compressImage(file, maxWidth = 480, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error("Could not load image"));
+      };
+      img.src = url;
+    });
+  }
+
+  const photoInput = document.getElementById("photo");
+  if (photoInput) {
+    photoInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      const fileName = document.getElementById("fileName");
+      const clearBtn = document.getElementById("clearPhotoBtn");
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showNotification("Please select an image file (JPG, PNG, or WebP).", "error");
+        e.target.value = "";
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        showNotification("Image must be smaller than 2 MB.", "error");
+        e.target.value = "";
+        return;
+      }
+
+      try {
+        photoDataUrl = await compressImage(file);
+        const preview = document.getElementById("photoPreview");
+        const placeholder = document.getElementById("photoPlaceholder");
+        if (preview) {
+          preview.src = photoDataUrl;
+          preview.alt = "Selected profile photo preview";
+          preview.classList.remove("hidden");
+        }
+        if (placeholder) placeholder.classList.add("hidden");
+        if (fileName) fileName.textContent = file.name;
+        if (clearBtn) clearBtn.classList.remove("hidden");
+      } catch {
+        showNotification("Could not process that image. Try another file.", "error");
+        e.target.value = "";
+      }
+    });
+  }
+
+  document.getElementById("clearPhotoBtn")?.addEventListener("click", resetPhotoPreview);
+
+  // Accessible notification function
+  function showNotification(message, type = 'info') {
+    const container = document.getElementById('notification-container');
+    if (!container) return;
+    
+    const notification = document.createElement('div');
+    notification.className = `message ${type}`;
+    notification.setAttribute('role', 'alert');
+    notification.textContent = message;
+    
+    container.appendChild(notification);
+    
+    // Remove after 5 seconds
+    setTimeout(() => {
+      notification.remove();
+    }, 5000);
+  }
+
+  // Add Alumni
+  const alumniForm = document.getElementById("alumniForm");
+  if (alumniForm) {
+    alumniForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Get form data manually to ensure all fields are captured
+      const alumniData = {
+        name: document.getElementById("name")?.value || '',
+        batch: document.getElementById("batch")?.value || '',
+        email: document.getElementById("email")?.value || '',
+        profession: document.getElementById("profession")?.value || '',
+        dept: document.getElementById("dept")?.value || '',
+        company: document.getElementById("company")?.value || '',
+        location: document.getElementById("location")?.value || '',
+        image: photoDataUrl || undefined
+      };
+      if (!alumniData.image) delete alumniData.image;
+
+      // Validate required fields
+      if (!alumniData.name || !alumniData.batch || !alumniData.email || 
+          !alumniData.profession || !alumniData.dept || !alumniData.company || !alumniData.location) {
+        showNotification("Please fill in all required fields.", "error");
+        return;
+      }
+
+      try {
+        const response = await authFetch(`${API_BASE}/api/alumni`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(alumniData),
+        });
+
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+
+        if (response.ok && data.success !== false) {
+          showNotification(data.message || "Alumni added successfully!", "success");
+          e.target.reset();
+          resetPhotoPreview();
+          if (typeof fetchAlumni === "function") fetchAlumni();
+        } else {
+          const msg = data.error || data.message ||
+            (response.status === 409 ? "This email is already registered." : "Failed to add alumni. Please try again.");
+          showNotification(msg, "error");
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        showNotification("Cannot reach the server. Run npm start and open http://localhost:3001", "error");
+      }
+    });
+  }
+
+  // Fetch and display alumni
+  async function fetchAlumni() {
+    const tableBody = document.getElementById("alumniTableBody");
+    if (!tableBody) {
+      console.error("Table body not found");
+      return;
+    }
+
+    try {
+      const response = await authFetch(`${API_BASE}/api/alumni`);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const alumniList = parseAlumniList(await response.json());
+
+      tableBody.innerHTML = "";
+
+      if (!alumniList || alumniList.length === 0) {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td colspan="9" class="no-data-message">No alumni found</td>`;
+        tableBody.appendChild(row);
+      } else {
+        alumniList.forEach((alumni) => {
+          const row = document.createElement("tr");
+          row.innerHTML = renderAlumniTableRow(alumni);
+          tableBody.appendChild(row);
+        });
+      }
+
+      // Update dashboard stats
+      updateDashboardStats(alumniList);
+    } catch (error) {
+      console.error("Error fetching alumni:", error);
+      tableBody.innerHTML = `<tr><td colspan="9" class="no-data-message">Error loading alumni data. Please check your connection.</td></tr>`;
+      if (typeof showNotification === 'function') {
+        showNotification("Failed to load alumni data. Please check your connection.", "error");
+      }
+    }
+  }
+
+  // Update dashboard statistics
+  function updateDashboardStats(alumniList) {
+    if (!alumniList || alumniList.length === 0) {
+      document.getElementById("totalAlumni").textContent = "0";
+      document.getElementById("recentAdditions").textContent = "0";
+      document.getElementById("companies").textContent = "0";
+      document.getElementById("locations").textContent = "0";
+      return;
+    }
+
+    const totalAlumni = alumniList.length;
+    const recentAdditions = alumniList.filter(a => {
+      // Assuming recent means added in last 30 days - adjust as needed
+      return true; // For now, show all as recent
+    }).length;
+    
+    const uniqueCompanies = new Set(alumniList.map(a => a.company).filter(Boolean));
+    const uniqueLocations = new Set(alumniList.map(a => a.location).filter(Boolean));
+
+    document.getElementById("totalAlumni").textContent = totalAlumni;
+    document.getElementById("recentAdditions").textContent = recentAdditions;
+    document.getElementById("companies").textContent = uniqueCompanies.size;
+    document.getElementById("locations").textContent = uniqueLocations.size;
+  }
+
+  // Delete Alumni
+  async function deleteAlumni(id, name = "") {
+    if (!id) {
+      showNotification("Cannot delete: invalid alumni record.", "error");
+      return;
+    }
+
+    try {
+      const response = await authFetch(`${API_BASE}/api/alumni/${id}`, { method: "DELETE" });
+      let data = {};
+      try { data = await response.json(); } catch { /* empty */ }
+
+      if (response.ok) {
+        showNotification(data.message || `${name || "Alumni"} deleted successfully.`, "success");
+        fetchAlumni();
+        if (document.getElementById("search")?.classList.contains("active") && typeof runAlumniSearch === "function") {
+          runAlumniSearch();
+        }
+      } else {
+        showNotification(data.error || "Failed to delete alumni.", "error");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      showNotification("An error occurred while deleting alumni.", "error");
+    }
+  }
+
+  function handleDeleteClick(e) {
+    const btn = e.target.closest(".delete-alumni-btn");
+    if (!btn) return;
+    e.preventDefault();
+    const id = btn.dataset.id;
+    const name = btn.dataset.name || "this alumni";
+    if (confirm(`Delete ${name}? This cannot be undone.`)) {
+      deleteAlumni(id, name);
+    }
+  }
+
+  document.getElementById("alumniTableBody")?.addEventListener("click", handleDeleteClick);
+  document.getElementById("searchResults")?.addEventListener("click", handleDeleteClick);
+
+  // Search Alumni
+  let searchDebounceTimer;
+  const searchForm = document.getElementById("searchForm");
+  const searchInputEl = document.getElementById("search-input");
+
+  async function runAlumniSearch() {
+    const q = document.getElementById("search-input")?.value.trim() || "";
+    const batch = document.getElementById("filter-batch")?.value.trim() || "";
+    const dept = document.getElementById("filter-dept")?.value.trim() || "";
+    const company = document.getElementById("filter-company")?.value.trim() || "";
+    const location = document.getElementById("filter-location")?.value.trim() || "";
+
+    if (!q && !batch && !dept && !company && !location) {
+      document.getElementById("searchResult").textContent = "";
+      document.getElementById("searchResults").innerHTML = `
+        <div class="no-search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <p>Enter a keyword or filter, then click Search</p>
+        </div>`;
+      return;
+    }
+
+    const params = new URLSearchParams();
+    if (q) params.set("q", q);
+    if (batch) params.set("batch", batch);
+    if (dept) params.set("dept", dept);
+    if (company) params.set("company", company);
+    if (location) params.set("location", location);
+
+    try {
+      const response = await authFetch(`${API_BASE}/api/alumni/search?${params}`);
+      const payload = await response.json();
+
+      if (!response.ok) {
+        showNotification(payload.error || "Search failed.", "error");
+        return;
+      }
+
+      renderSearchResults(parseAlumniList(payload), q);
+    } catch (error) {
+      console.error("Error searching alumni:", error);
+      showNotification("An error occurred while searching. Is the server running?", "error");
+    }
+  }
+
+  searchForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    runAlumniSearch();
+  });
+
+  document.getElementById("clearSearchBtn")?.addEventListener("click", () => {
+    document.getElementById("search-input").value = "";
+    document.getElementById("filter-batch").value = "";
+    document.getElementById("filter-dept").value = "";
+    document.getElementById("filter-company").value = "";
+    document.getElementById("filter-location").value = "";
+    document.getElementById("searchResult").textContent = "";
+    document.getElementById("searchResults").innerHTML = `
+      <div class="no-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <p>Enter a keyword or filter, then click Search</p>
+      </div>`;
+    searchInputEl?.focus();
+  });
+
+  searchInputEl?.addEventListener("input", () => {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(runAlumniSearch, 400);
+  });
+
+  ["filter-batch", "filter-dept", "filter-company", "filter-location"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runAlumniSearch();
+      }
+    });
+  });
+
+  // Keyboard navigation for user dropdown
+  const userProfile = document.querySelector('.user-profile');
+  const userDropdown = document.querySelector('.user-dropdown');
+  
+  if (userProfile && userDropdown) {
+    // Toggle dropdown on click
+    userProfile.addEventListener('click', function() {
+      const isExpanded = userProfile.getAttribute('aria-expanded') === 'true';
+      userProfile.setAttribute('aria-expanded', !isExpanded);
+      userDropdown.classList.toggle('show');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!userProfile.contains(e.target) && !userDropdown.contains(e.target)) {
+        userProfile.setAttribute('aria-expanded', 'false');
+        userDropdown.classList.remove('show');
+      }
+    });
+
+    // Keyboard navigation for dropdown
+    userProfile.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const isExpanded = userProfile.getAttribute('aria-expanded') === 'true';
+        userProfile.setAttribute('aria-expanded', !isExpanded);
+        userDropdown.classList.toggle('show');
+        if (!isExpanded) {
+          const firstItem = userDropdown.querySelector('a');
+          if (firstItem) firstItem.focus();
+        }
+      } else if (e.key === 'Escape') {
+        userProfile.setAttribute('aria-expanded', 'false');
+        userDropdown.classList.remove('show');
+        userProfile.focus();
+      }
+    });
+
+    // Arrow key navigation in dropdown
+    const dropdownItems = userDropdown.querySelectorAll('a');
+    dropdownItems.forEach((item, index) => {
+      item.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = dropdownItems[index + 1] || dropdownItems[0];
+          next.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = dropdownItems[index - 1] || dropdownItems[dropdownItems.length - 1];
+          prev.focus();
+        } else if (e.key === 'Escape') {
+          userProfile.setAttribute('aria-expanded', 'false');
+          userDropdown.classList.remove('show');
+          userProfile.focus();
+        }
+      });
+    });
+  }
+
+  // Navigation section switching
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll(".content-section");
+
+  function navigateToSection(targetSection, activeNavLink) {
+    if (!targetSection) return;
+
+    navLinks.forEach((l) => {
+      l.classList.remove("active");
+      l.removeAttribute("aria-current");
+    });
+    sections.forEach((s) => s.classList.remove("active"));
+
+    const navMatch = activeNavLink || document.querySelector(`.nav-link[data-section="${targetSection}"]`);
+    if (navMatch) {
+      navMatch.classList.add("active");
+      navMatch.setAttribute("aria-current", "page");
+    }
+
+    const target = document.getElementById(targetSection);
+    if (!target) return;
+
+    target.classList.add("active");
+
+    if (targetSection === "list") fetchAlumni();
+    if (targetSection === "search") {
+      setTimeout(() => searchInputEl?.focus(), 100);
+    }
+
+    const heading = target.querySelector("h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+      setTimeout(() => heading.removeAttribute("tabindex"), 100);
+    }
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      navigateToSection(this.getAttribute("data-section"), this);
+    });
+  });
+
+  document.querySelectorAll(".stat-card[data-section]").forEach((card) => {
+    card.addEventListener("click", () => {
+      const section = card.getAttribute("data-section");
+      const filterId = card.getAttribute("data-filter");
+      navigateToSection(section);
+      if (filterId) {
+        setTimeout(() => document.getElementById(filterId)?.focus(), 150);
+      }
+    });
+  });
+
+  // Call fetchAlumni on page load to populate dashboard stats
+  fetchAlumni();
+</script>
+
+</body>
+</html>
